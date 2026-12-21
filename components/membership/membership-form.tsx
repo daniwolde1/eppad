@@ -47,7 +47,7 @@ export default function MembershipPage() {
   const onSubmit = async (data: MembershipFormData) => {
     setIsSubmitting(true);
     try {
-      const res = await fetch("/api/membership", {
+      const res = await fetch("/api/members", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
