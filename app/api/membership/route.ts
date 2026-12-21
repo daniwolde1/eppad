@@ -52,9 +52,18 @@ export async function POST(req: Request) {
       message: "Application stored successfully",
       id: result.insertId,
     });
-  } catch (error: any) {
-    console.error("Error saving membership:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
+} catch (error: any) {
+  console.error("MEMBERSHIP DATABASE ERROR:", error);
+
+  return NextResponse.json(
+    {
+      success: false,
+      error: error.message || "Unknown database error",
+      code: error.code || null,
+      sqlMessage: error.sqlMessage || null,
+    },
+    { status: 500 }
+  );
+}
 }
 
